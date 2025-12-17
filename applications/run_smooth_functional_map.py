@@ -69,6 +69,21 @@ if __name__ == '__main__':
 
         p2p_10_FM = mesh_FM_to_p2p(model.FM_12, fm_mesh0, fm_mesh1, use_adj=True)
 
+        # Save the point-to-point mapping
+        # p2p_10_FM[i] gives the index in mesh0 that corresponds to vertex i in mesh1
+        np.save(os.path.join(output_dir, f"p2p_mapping_{uid0}_{uid1}.npy"), p2p_10_FM)
+        
+        # Also save a JSON file with metadata
+        mapping_info = {
+            "source_mesh": file0,
+            "target_mesh": file1,
+            "num_vertices_source": mesh0.vertices.shape[0],
+            "num_vertices_target": mesh1.vertices.shape[0],
+            "mapping_description": "p2p_10_FM[i] gives the index in source mesh that corresponds to vertex i in target mesh"
+        }
+        with open(os.path.join(output_dir, f"p2p_mapping_{uid0}_{uid1}.json"), 'w') as f:
+            json.dump(mapping_info, f, indent=2)
+
         color0 = vertex_color_map(mesh0.vertices)
         color1 = color0[p2p_10_FM]
         
